@@ -7,6 +7,9 @@ app.secret_key = 'student_task_manager'
 # Login Page
 @app.route('/login', methods=['GET', 'POST'])
 def login():
+    if 'user_id' not in session:
+
+        return redirect('/login')
     if request.method == 'POST':
         username = request.form['username']
         password = request.form['password']
